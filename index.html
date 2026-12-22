@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FF6A13">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <title>ACCA Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,6 +178,79 @@
     .banner-art{opacity:.25;}
     .tab-btn{padding:9px 13px;}
   }
+
+  .search{display:block;width:calc(100% - 2 * var(--gutter));margin:14px var(--gutter) 0;padding:13px 18px;border-radius:999px;border:1px solid var(--tint-2);background:#fff;font:600 16px inherit;font-family:inherit;color:var(--ink);}
+  .search:focus{border-color:var(--orange);}
+  .no-match{padding:24px var(--gutter);text-align:center;color:var(--muted);font-size:13px;}
+  .done-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--orange-l);background:#fff;color:transparent;font-weight:800;cursor:pointer;flex-shrink:0;}
+  .item.done .done-btn{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .item.done .item-title{color:var(--muted);}
+  .item:not([data-url]) .item-info::after{content:"Link coming soon";font-size:11px;color:var(--muted);}
+  .resume{display:block;width:calc(100% - 2 * var(--gutter));margin:16px var(--gutter) 0;padding:14px 18px;text-align:left;border:1px solid var(--orange-l);border-radius:20px;background:var(--tint);font:700 13.5px inherit;font-family:inherit;cursor:pointer;}
+
+  /* ---------- motion and polish ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  @keyframes pop{50%{transform:scale(1.3);}}
+  @keyframes shine{0%,70%{transform:translateX(-120%);}100%{transform:translateX(120%);}}
+  .banner{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;}
+  .banner>.banner-body::after{content:"";position:absolute;inset:-60px;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.12) 50%,transparent 58%);transform:translateX(-120%);animation:shine 7s ease-in-out infinite;}
+  .course-row,.panel .topic,.resume{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards;}
+  #courseList>:nth-child(2),.panel>:nth-child(2){animation-delay:.05s;}
+  #courseList>:nth-child(3),.panel>:nth-child(3){animation-delay:.1s;}
+  #courseList>:nth-child(4),.panel>:nth-child(4){animation-delay:.15s;}
+  #courseList>:nth-child(n+5),.panel>:nth-child(n+5){animation-delay:.2s;}
+  .topic:not(.collapsed) .item{animation:rise .3s ease backwards;}
+  .item:nth-child(2){animation-delay:.04s;}.item:nth-child(3){animation-delay:.08s;}.item:nth-child(n+4){animation-delay:.12s;}
+  .item-icon,.course-dot{transition:transform .2s ease;}
+  .item.clickable:hover .item-icon{transform:scale(1.12);}
+  .course-row:hover .course-dot{transform:rotate(-7deg) scale(1.08);}
+  .tab-btn:active,.done-btn:active,.resume:active{transform:scale(.94);}
+  .item.done .done-btn{animation:pop .35s ease;}
+  .course-row{background:linear-gradient(135deg,#fff 60%,var(--tint));}
+  .section-label{display:flex;align-items:center;gap:12px;}
+  .section-label::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--tint-2),transparent);}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
+
+  .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border:0;border-radius:50%;background:var(--orange);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 18px -6px rgba(255,106,19,.8);}
+
+  /* ---------- clean white finish ---------- */
+  :root{color-scheme:light;--line:#EEEAE6;}
+  body{background:#fff;}
+  .appbar{background:rgba(255,255,255,.95);box-shadow:0 6px 18px -16px rgba(29,27,25,.35);}
+  .course-row{position:relative;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(29,27,25,.04),0 14px 28px -18px rgba(29,27,25,.22);}
+  .course-row::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--orange);}
+  .course-dot{background:linear-gradient(135deg,var(--orange-l),var(--orange-d));color:#fff;box-shadow:0 8px 16px -8px rgba(255,106,19,.7);}
+  .topic,.search{box-shadow:0 2px 4px rgba(29,27,25,.04),0 10px 22px -18px rgba(29,27,25,.22);}
+  .tabs{background:#fff;border-color:var(--line);box-shadow:0 8px 20px -14px rgba(29,27,25,.3);}
+  .item{padding-top:14px;padding-bottom:14px;}
+  .panel{counter-reset:topic;}
+  .panel .topic{counter-increment:topic;}
+  .panel .topic-name::before{content:counter(topic) ". ";color:var(--orange-d);}
+  .site-footer{background:#fff;border-top-color:var(--line);}
+  @media (max-width:599px){.tab-btn{flex:1 0 auto;padding:10px 8px;font-size:11.5px;}}
+
+  /* ---------- refresh: same colours, clearer layout ---------- */
+  .banner>.banner-body::after{display:none;}
+  .topic:not(.collapsed) .item,.panel .topic,.course-row{animation:none;}
+  .course-name,.topic-name,.item-title{overflow-wrap:anywhere;}
+  .course-code,.course-meta,.item-sub,.appbar-sub{font-size:12.5px;}
+  .topic-head{min-height:56px;}
+  .done-btn{width:36px;height:36px;}
+  .topic-count{min-width:34px;text-align:center;font-variant-numeric:tabular-nums;}
+  .topic-count.complete{background:var(--orange);color:#fff;}
+  @media (max-width:599px){
+    .banner{padding:22px 18px;border-radius:22px;}
+    .banner-art{display:none;}
+    .banner-body{max-width:100%;}
+    .item-title,.topic-name{font-size:14px;}
+  }
+  .toggle-all{align-self:flex-end;margin:10px var(--gutter) -6px;padding:8px 14px;border:1px solid var(--tint-2);border-radius:99px;background:#fff;color:var(--orange-d);font:700 12.5px inherit;font-family:inherit;cursor:pointer;}
+  #courseScreen{display:flex;flex-direction:column;}
+  .item:not([data-url]) .item-icon{opacity:.35;filter:grayscale(1);}
+  .item.last-opened{background:var(--tint);box-shadow:inset 4px 0 0 var(--orange);}
+  .results{margin:10px var(--gutter) 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;}
+  .results a.item{color:inherit;text-decoration:none;}
+  .results p{padding:16px;font-size:13px;color:var(--muted);}
 </style>
 </head>
 <body>
@@ -205,7 +279,7 @@
       <rect x="34" y="150" width="108" height="96" rx="16" fill="#0E1A33" fill-opacity=".62" stroke="#fff" stroke-opacity=".25"/>
       <circle cx="88" cy="190" r="23" stroke="#fff" stroke-opacity=".18" stroke-width="7"/>
       <circle cx="88" cy="190" r="23" style="stroke:var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="108 145" transform="rotate(-90 88 190)"/>
-      <text x="88" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">75%</text>
+      <text x="88" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ACCA</text>
       <rect x="58" y="225" width="60" height="5" rx="2.5" fill="#fff" fill-opacity=".3"/>
     </g>
     <g class="fc">
@@ -265,9 +339,9 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="lectures">Course Lectures</button>
-      <button class="tab-btn" data-tab="attachments">Course Attachments</button>
-      <button class="tab-btn" data-tab="sessions">Developmental sessions (not related to course)</button>
+      <button class="tab-btn active" data-tab="lectures">Lectures</button>
+      <button class="tab-btn" data-tab="attachments">Attachments</button>
+      <button class="tab-btn" data-tab="sessions">Extra sessions</button>
     </div>
 
     <div id="panel-lectures" class="panel"></div>
@@ -359,7 +433,7 @@
       { title: "Extended Trial Balance lecture 1", url: "https://youtu.be/61xXzGZw1n0?si=iNYx7aikSD6WbdMh" },
       { title: "Extended Trial Balance lecture 2", url: "https://youtu.be/VSMSSjxvW2M?si=Ag-_F7SqwA-uz-5t" },
     ], materials: [] },
-    { name: "DISCOUNTS", lectures: [
+    { name: "Discounts", lectures: [
       { title: "Trade discounts vs settlement discounts", dur: "15 min" },
       { title: "Recording discounts in the ledger", dur: "18 min" },
     ], materials: [] },
@@ -403,7 +477,7 @@
       { title: "Provision of Current and Non Current Liabilities lecture 1", url: "https://youtu.be/cUpI8slKzQ4?si=uTbRRm8fiFKco2VP" },
       { title: "Provision of Current and Non Current Liabilities lecture 2", url: "https://youtu.be/pmYYeYi3HUM?si=5PfFHfMb7gV58052" },
     ], materials: [] },
-    { name: "NEW AREA/TOPIC - SUPPLY RECONCILIATION (FROM 18 SEPT 2023)", lectures: [
+    { name: "Supply Reconciliation (new from 18 Sept 2023)", lectures: [
       { title: "Introduction to supply reconciliation", dur: "20 min" },
       { title: "Worked example", dur: "27 min" },
     ], materials: [] },
@@ -696,7 +770,7 @@
         materials: [] },
       /* 18 */ same("Control Accounts"),
       /* 19 */ same("Errors", "Errors and Suspense Accounts"),
-      /* 20 */ same("NEW AREA/TOPIC - SUPPLY RECONCILIATION (FROM 18 SEPT 2023)", "New Area/Topic – Supplier Reconciliation"),
+      /* 20 */ same("Supply Reconciliation (new from 18 Sept 2023)", "New Area/Topic – Supplier Reconciliation"),
       /* 21 */ same("Framework"),
       /* 22 */ { name: "Petty Cash Books", lectures: [], materials: [] },
       /* 23 */ { name: "Computerised Accounting System",
@@ -796,7 +870,7 @@
 
       // tapping a lecture/material row opens it in a new tab
       wrap.querySelectorAll('.item[data-url]').forEach(row => {
-        const open = () => window.open(row.getAttribute('data-url'), '_blank');
+        const open = () => window.open(row.getAttribute('data-url'), '_blank', 'noopener');
         row.setAttribute('tabindex', '0');
         row.setAttribute('role', 'link');
         row.addEventListener('click', open);
@@ -913,6 +987,168 @@
   });
 
   tabButtons.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
+  /* ---------- improvements: watched ticks, search, phone back button ---------- */
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem('accaDone')) || {}; } catch(e) {}
+
+  const search = document.createElement('input');
+  search.type = 'search'; search.className = 'search';
+  search.placeholder = 'Search topics or lectures'; search.setAttribute('aria-label', search.placeholder);
+  const noMatch = document.createElement('p');
+  noMatch.className = 'no-match hidden'; noMatch.textContent = 'No matching topic. Try another word.';
+  document.querySelector('.tabs').after(search, noMatch);
+
+  function filterTopics(){
+    const q = search.value.trim().toLowerCase();
+    const panel = Object.values(panels).find(p => !p.classList.contains('hidden'));
+    let found = 0;
+    panel.querySelectorAll('.topic').forEach(t => {
+      const match = !q || t.textContent.toLowerCase().includes(q);
+      t.classList.toggle('hidden', !match);
+      t.classList.toggle('collapsed', !q || !match);
+      t.querySelector('.topic-head').setAttribute('aria-expanded', String(!!q && match));
+      if (match) found++;
+    });
+    noMatch.classList.toggle('hidden', !q || found > 0);
+  }
+  search.addEventListener('input', filterTopics);
+  tabButtons.forEach(b => b.addEventListener('click', () => { if (search.value) filterTopics(); }));
+
+  const baseRender = renderTopicList;
+  renderTopicList = function(panel, data){
+    baseRender(panel, data);
+    panel.querySelectorAll('.item[data-url]').forEach(row => {
+      const url = row.dataset.url;
+      row.tabIndex = 0;
+      const b = document.createElement('button');
+      b.className = 'done-btn'; b.textContent = '✓';
+      b.setAttribute('aria-label', 'Mark as done');
+      const paint = () => { row.classList.toggle('done', !!done[url]); b.setAttribute('aria-pressed', String(!!done[url])); };
+      b.addEventListener('click', e => {
+        e.stopPropagation();
+        if (done[url]) delete done[url]; else done[url] = 1;
+        try { localStorage.setItem('accaDone', JSON.stringify(done)); } catch(err) {}
+        document.querySelectorAll('.item[data-url]').forEach(r => {
+          if (r.dataset.url === url) { r.classList.toggle('done', !!done[url]); r.querySelector('.done-btn').setAttribute('aria-pressed', String(!!done[url])); }
+        });
+      });
+      b.addEventListener('keydown', e => e.stopPropagation());
+      paint();
+      row.appendChild(b);
+    });
+  };
+
+  document.querySelectorAll('.course-row').forEach((row, i) => row.addEventListener('click', () => {
+    search.value = ''; noMatch.classList.add('hidden');
+    try { history.pushState({ c: i }, '', '#' + courses[i].id); } catch(err) { history.pushState({ c: i }, ''); }
+  }));
+  backLink.addEventListener('click', () => { if (history.state) history.back(); });
+  window.addEventListener('popstate', e => {
+    if (e.state) { openCourse(e.state.c); search.value = ''; noMatch.classList.add('hidden'); }
+    else if (!courseScreen.classList.contains('hidden')) backLink.click();
+  });
+  /* ---------- progress and "continue" ---------- */
+  const resume = document.createElement('button');
+  resume.className = 'resume hidden';
+  document.getElementById('homeBanner').after(resume);
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem('accaLast')); } catch(e) {}
+  function showResume(){
+    if (!last) return;
+    resume.textContent = 'Continue: ' + last.title;
+    resume.classList.remove('hidden');
+  }
+  resume.addEventListener('click', () => window.open(last.url, '_blank', 'noopener'));
+  function remember(e){
+    const row = e.target.closest('.item[data-url]');
+    if (!row || e.target.closest('.done-btn') || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
+    last = { url: row.dataset.url, title: row.querySelector('.item-title').textContent.trim() };
+    try { localStorage.setItem('accaLast', JSON.stringify(last)); } catch(err) {}
+    showResume();
+  }
+  document.addEventListener('click', remember, true);
+  document.addEventListener('keydown', remember, true);
+
+  showResume();
+  /* ---------- back to top + singular wording ---------- */
+  const top_ = document.createElement('button');
+  top_.className = 'totop hidden'; top_.textContent = '↑'; top_.setAttribute('aria-label', 'Back to top');
+  document.body.appendChild(top_);
+  top_.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => top_.classList.toggle('hidden', window.scrollY < 500), { passive: true });
+  document.querySelectorAll('.course-meta').forEach(el => el.textContent = el.textContent.replace(/\b1 (Topic|Lecture|Resource)s\b/g, '1 $1'));
+
+  /* ---------- topic done counts ---------- */
+  function refreshProgress(){
+    document.querySelectorAll('.topic').forEach(t=>{
+      const total=t.querySelectorAll('.item[data-url]').length, n=t.querySelectorAll('.item.done').length;
+      if(!total) return;
+      const badge=t.querySelector('.topic-count');
+      badge.dataset.all=badge.dataset.all||badge.textContent;
+      badge.textContent=n?n+'/'+total:badge.dataset.all;
+      badge.classList.toggle('complete',n===total);
+    });
+  }
+  document.addEventListener('click',()=>setTimeout(refreshProgress,0),true);
+  window.addEventListener('popstate',()=>setTimeout(refreshProgress,0));
+  refreshProgress();
+
+  /* ---------- open all / close all, last opened ---------- */
+  const toggleAll=document.createElement('button');
+  toggleAll.className='toggle-all';
+  noMatch.after(toggleAll);
+  const visibleTopics=()=>[...document.querySelectorAll('.panel:not(.hidden) .topic:not(.hidden)')];
+  function syncExtras(){
+    const list=visibleTopics();
+    toggleAll.classList.toggle('hidden',!list.length);
+    toggleAll.textContent=list.some(t=>t.classList.contains('collapsed'))?'Open all topics':'Close all topics';
+    document.querySelectorAll('.item[data-url]').forEach(r=>r.classList.toggle('last-opened',!!last&&r.dataset.url===last.url));
+  }
+  toggleAll.addEventListener('click',()=>{
+    const list=visibleTopics(), open=list.some(t=>t.classList.contains('collapsed'));
+    list.forEach(t=>{
+      t.classList.toggle('collapsed',!open);
+      t.querySelector('.topic-head').setAttribute('aria-expanded',String(open));
+    });
+  });
+  ['click','keyup','input'].forEach(type=>document.addEventListener(type,()=>setTimeout(syncExtras,0),true));
+  window.addEventListener('popstate',()=>setTimeout(syncExtras,0));
+
+  /* ---------- search all courses from home ---------- */
+  const allItems=courses.flatMap(c=>[...c.topics,...(c.attachments||[])].flatMap(t=>
+    [...(t.lectures||[]),...(t.materials||[])].filter(x=>x.url).map(x=>(
+      {title:x.title,url:x.url,where:c.name+', '+t.name,isFile:(t.materials||[]).includes(x)}))));
+  const homeSearch=document.createElement('input');
+  homeSearch.type='search'; homeSearch.className='search';
+  homeSearch.placeholder='Search all courses'; homeSearch.setAttribute('aria-label',homeSearch.placeholder);
+  const results=document.createElement('div');
+  results.className='results hidden'; results.setAttribute('aria-live','polite');
+  document.querySelector('#shelfScreen .section-label').before(homeSearch,results);
+  homeSearch.addEventListener('input',()=>{
+    const words=homeSearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+    results.classList.toggle('hidden',!words.length);
+    if(!words.length) return;
+    const found=allItems.filter(x=>words.every(w=>(x.title+' '+x.where).toLowerCase().includes(w)));
+    results.innerHTML=found.slice(0,20).map(x=>
+      `<a class="item clickable" href="${esc(x.url)}" data-url="${esc(x.url)}" target="_blank" rel="noopener">
+        <span class="item-icon ${x.isFile?'doc':'play'}">${x.isFile?DOC_SVG:PLAY_SVG}</span>
+        <span class="item-info"><span class="item-title">${esc(x.title)}</span><span class="item-sub">${esc(x.where)}</span></span>
+      </a>`).join('')
+      +(!found.length?'<p>Nothing found. Try a topic name, such as Depreciation.</p>':'')
+      +(found.length>20?'<p>Showing 20 of '+found.length+'. Type more to narrow the list.</p>':'');
+  });
+
+  /* ---------- direct course links (#fa2, #ffa ...) ---------- */
+  function openFromLink(){
+    const i=courses.findIndex(c=>'#'+c.id===location.hash);
+    if(i<0||history.state) return;
+    try { history.replaceState(null,'',location.pathname+location.search); } catch(err) {}
+    document.querySelectorAll('.course-row')[i].click();
+  }
+  window.addEventListener('hashchange',openFromLink);
+  if(history.state&&courses[history.state.c]) openCourse(history.state.c);
+  else openFromLink();
+  setTimeout(()=>{refreshProgress();syncExtras();},0);
 </script>
 </body>
 </html>
