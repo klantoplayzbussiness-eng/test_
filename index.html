@@ -470,6 +470,7 @@
     { name: "Petty Cash", lectures: [
       { title: "Petty Cash lecture 1", url: "https://youtu.be/4eIxYhKKbqk?si=L85Wc9bsGcmtWnHQ" },
       { title: "Petty Cash lecture 2", url: "https://youtu.be/ArRrqBO3Y0k?si=0n3Ihv_Vp8eA4pvR" },
+      { title: "Petty Cash lecture 3", url: "https://youtu.be/9v-IPf8H1eM?si=RZqjWKL3uaYKV1-D" },
     ], materials: [
       { title: "Petty Cash (PDF)", url: "https://drive.google.com/file/d/1BAS3TGWo7ccMCI1k0H0jdMxS86PWGp_i/view?usp=drivesdk" },
     ]},
@@ -783,6 +784,53 @@
       /* 26 */ { name: "Final MCQs Practice",
         lectures: [{ title: "Final MCQs Practice", url: "https://youtu.be/iL4H3UllPRc?si=9ClU4CswKje-97Ud" }], materials: [] },
     ];
+
+    /* ---------- F3/FFA lecture updates (FA2 is not affected) ---------- */
+    const topic = name => topics.find(t => t.name === name);
+    const Y = id => "https://youtu.be/" + id;
+    const lec = (title, id) => ({ title: title, url: Y(id) });
+
+    // Consolidation: new lectures 3, 5, 6 + test solution after all lectures
+    const con = topic("Consolidation");
+    con.lectures[2].url = Y("JqeX0oV29wI");
+    con.lectures[4].url = Y("UpQrwAwAoiI");
+    con.lectures[5].url = Y("1ng2bVwMgi8");
+    con.lectures.push(lec("Consolidation Test Solution", "eIpVHmtga7E"));
+
+    // SOCF: new lectures 1-3
+    const socf = topic("Statement of Cash Flows (SOCF)");
+    socf.lectures[0].url = Y("N4jaxGxJor8");
+    socf.lectures[1].url = Y("AAktgG5OFcc?si=E0HPwpXfYjHdNZWa");
+    socf.lectures[2].url = Y("uI9Qzwu7ywc");
+
+    // Limited Company Accounts: two IFRS 18 lectures before lecture 4, one at the end
+    const ltd = topic("Limited Company Accounts");
+    ltd.lectures.splice(3, 0,
+      lec("IFRS 18 (Important)", "SZiVGk97dT0"),
+      lec("IFRS 18 Part 1", "gbQgbPiMOeA"));
+    ltd.lectures.push(lec("IFRS 18 Last Lecture", "FnJ-EIbT2JU?si=kUAXzZ2fnormafoJ"));
+
+    // Discounts
+    topic("Discounts").lectures = [
+      lec("Discounts lecture 1", "-JK1JQHtAc0?si=RPXlT0J7whpk6UVP"),
+      lec("Discounts lecture 2", "Hk1NT-Q-zn0")];
+
+    // Depreciation: new lecture 7
+    topic("Depreciation and Revaluation of Non-Current Assets").lectures[6].url = Y("Ryqydbd5yXA");
+
+    // Computerised Accounting System
+    topic("Computerised Accounting System").lectures = [
+      lec("Computerised Accounting System lecture 1", "_9gB7j0Q97E?si=FZfLrmck6W-fCzJX"),
+      lec("Computerised Accounting System lecture 2", "eG0udqeI2Zc?si=iYcFyZVaZBKcpgvX")];
+
+    // Supplier Reconciliation
+    topic("New Area/Topic – Supplier Reconciliation").lectures = [
+      lec("Supplier Reconciliation lecture 1", "_9gB7j0Q97E?si=pgE_TqhLHeZzUeBX"),
+      lec("Supplier Reconciliation lecture 2", "_aU5Z6FFvXY")];
+
+    // Petty Cash Books
+    topic("Petty Cash Books").lectures = [
+      lec("Petty Cash Books lecture 1", "9v-IPf8H1eM?si=RZqjWKL3uaYKV1-D")];
 
     courses.push({
       id: "ffa", code: "ACCA · FIA", name: "F3/FFA — Financial Accounting", tagline: "ACCA Applied Knowledge",
