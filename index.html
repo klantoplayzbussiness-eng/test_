@@ -252,6 +252,8 @@
   .results a.item{color:inherit;text-decoration:none;}
   .results p{padding:16px;font-size:13px;color:var(--muted);}
   .item-icon.pdf{ background:#d93025; }
+  .item-icon.mha{ background:#f2b100; }
+  .mha-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#ffe9a8;color:#6b4a00;font-size:10px;font-weight:700;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -693,7 +695,8 @@
     };
 
     const topics = [
-      /* 1  */ { name: "Introduction", lectures: [], materials: [] },
+      /* 1  */ { name: "Introduction", lectures: [
+        { title: "Introduction lecture 1", url: "https://youtu.be/Og3LGQIrrkU?si=I191kkpFnCOCcGCU" }], materials: [] },
       /* 2  */ same("Markup Margin", "Markup and Margin"),
       /* 3  */ { name: "Consolidation",
         lectures: yt("Consolidation", [
@@ -833,6 +836,33 @@
     topic("Petty Cash Books").lectures = [
       lec("Petty Cash Books lecture 1", "9v-IPf8H1eM?si=RZqjWKL3uaYKV1-D")];
 
+    // F3 new MHA notes (yellow icon + tag)
+    [
+      ["Introduction", "Basics / Introduction", "1vAnaNj0YgBSPBw8iy9DdUkELf4NN7c2t"],
+      ["Markup and Margin", "Markup and Margin", "1ptJElljU1fIQvxqGQ9Fbk7TJwVQEhCuP"],
+      ["Consolidation", "Consolidation MTQ Study", "1tShJCJW7u_A2j76FlXj7T6ZZsAvTNHUm"],
+      ["Interpretation of Financial Statements", "Interpretation of Financial Statements", "1H-SpfwjfqOx7xKdP0lYePFy2N7nTASnU"],
+      ["Inventory Valuation", "IAS 2 – Inventory Valuation", "16PGugkRJtG2U-GVuCdY8T8BGSIXLtvrR"],
+      ["Accruals and Prepayments", "Accruals and Prepayments", "1JVh9tcf1tpRr_e9m4ublZ0w1xtmMXfdh"],
+      ["Bank Reconciliation", "BRS, Discount and Sales Tax", "1iTe3ktObbNZys1ZgXbwdqq1fs5r5vrTd"],
+      ["VAT", "BRS, Discount and Sales Tax", "1iTe3ktObbNZys1ZgXbwdqq1fs5r5vrTd"],
+      ["Discounts", "BRS, Discount and Sales Tax", "1iTe3ktObbNZys1ZgXbwdqq1fs5r5vrTd"],
+      ["Depreciation and Revaluation of Non-Current Assets", "IAS 16", "1YwFZtKKtVo0EP_CtF88wfKShWa-g-4lx"],
+      ["Limited Company Accounts", "Limited Company Accounts", "1lTUPL-2FYx4bHb-9ck70uKXbatJfoRcA"],
+      ["Limited Company Accounts", "Limited Liability Company Accounts", "1EedJmNgIwtEXIWCRS8jWueWGS1WhBcGi"],
+      ["Statement of Cash Flows (SOCF)", "IAS 7 – SOCF", "1AJqH1Ktq423Bg62dM-bmRZLHfpPqwjPE"],
+      ["IAS 37 – Provisions, Contingent Liabilities and Contingent Assets", "IAS 37", "1JIvPnsTONZ_Ct7Cij1AyfXZXic9hIXwz"],
+      ["IAS 38 – Intangible Assets", "IAS 38", "1c3LtdonIYXapfEuQtitRs8rQlirV8Q90"],
+      ["IAS 10 – Events After the Reporting Period", "IAS 10", "1esSnj9Rx2P9l0-9AVDcF7jh1rJACuaDi"],
+      ["Control Accounts", "Control Accounts", "1RQ-zJccZa4xU6n1C5a-hJluBeB400B41"],
+      ["Errors and Suspense Accounts", "Errors and Suspense", "1gE9Cvlb9D46lM_T6DBcox31ky_WGhY04"],
+      ["New Area/Topic – Supplier Reconciliation", "Supplier Reconciliation – Financial Documents", "1nObtraTZwDGIpkScI6JJCpWDDTnHwuHu"],
+      ["Framework", "Conceptual Framework", "1Yoc_4V2lsKp654AQGJpHzeCL9IdaFTmv"],
+      ["Petty Cash Books", "Petty Cash", "1WXpRqkFBe8MvpwEaL-soQbtbJfZba4Ba"]
+    ].forEach(([name, label, id]) => topic(name).materials.push({
+      title: label + " – MHA Notes", mha: true,
+      url: "https://drive.google.com/file/d/" + id + "/view?usp=sharing" }));
+
     // F3 test PDFs (red PDF icon)
     [
       ["VAT", "VAT", "11BnO9180fZpb4hariTUwry5aq5OdFjBc"],
@@ -846,10 +876,14 @@
       ["Control Accounts", "Control Accounts", "1F1RUS-fYJe44PwKldjkPAoJTS3wevHjx"],
       ["Bank Reconciliation", "Bank Reconciliation", "1SkYsqrG7_pz5_bjbqSUMP9jyF9TC3dqJ"],
       ["Bad and Doubtful Debts", "Bad and Doubtful Debts", "1mBHcGRowCdb-DY56B5gaFoNo6WTA2pGg"],
-      ["Consolidation", "Consolidation", "1ZZd-Vj2D3LHyNi9sxcdkhzYp3K54wNzh"]
+      ["Consolidation", "Consolidation", "1BnaB4kkDqrdtpsQSbPZ-NBG_hCzaFCou"],
+      ["Interpretation of Financial Statements", "Interpretation of Financial Statements", "1I4YDNMGoD5OX_yG0qHB6xGvTkDn8eSuu"]
     ].forEach(([name, label, id]) => topic(name).materials.push({
       title: label + " Test (PDF)", pdf: true,
       url: "https://drive.google.com/file/d/" + id + "/view?usp=sharing" }));
+
+    topic("Final Mock").materials.push({ title: "Final Mock (PDF)", pdf: true,
+      url: "https://drive.google.com/file/d/1pROjIV6D9UtYWbXGBqC1J6sPfgCEmH5Z/view?usp=sharing" });
 
     courses.push({
       id: "ffa", code: "ACCA · FIA", name: "F3/FFA — Financial Accounting", tagline: "ACCA Applied Knowledge",
@@ -904,10 +938,10 @@
 
       const materialRows = (topic.materials || []).map(m => `
         <div class="item${m.url ? ' clickable' : ''}" ${m.url ? `data-url="${esc(m.url)}"` : ''}>
-          <span class="item-icon ${m.pdf ? 'pdf' : 'doc'}">${m.pdf ? PDF_SVG : DOC_SVG}</span>
+          <span class="item-icon ${m.pdf ? 'pdf' : m.mha ? 'mha' : 'doc'}">${m.pdf ? PDF_SVG : DOC_SVG}</span>
           <span class="item-info">
             <span class="item-title">${esc(m.title)}</span>
-            <span class="item-sub">Study Material</span>
+            <span class="item-sub">Study Material${m.mha ? '<span class="mha-tag">New MHA Notes</span>' : ''}</span>
           </span>
         </div>`).join('');
 
@@ -1185,7 +1219,7 @@
   /* ---------- search all courses from home ---------- */
   const allItems=courses.flatMap(c=>[...c.topics,...(c.attachments||[])].flatMap(t=>
     [...(t.lectures||[]),...(t.materials||[])].filter(x=>x.url).map(x=>(
-      {title:x.title,url:x.url,where:c.name+', '+t.name,isFile:(t.materials||[]).includes(x),pdf:x.pdf}))));
+      {title:x.title,url:x.url,where:c.name+', '+t.name,isFile:(t.materials||[]).includes(x),pdf:x.pdf,mha:x.mha}))));
   const homeSearch=document.createElement('input');
   homeSearch.type='search'; homeSearch.className='search';
   homeSearch.placeholder='Search all courses'; homeSearch.setAttribute('aria-label',homeSearch.placeholder);
@@ -1199,8 +1233,8 @@
     const found=allItems.filter(x=>words.every(w=>(x.title+' '+x.where).toLowerCase().includes(w)));
     results.innerHTML=found.slice(0,20).map(x=>
       `<a class="item clickable" href="${esc(x.url)}" data-url="${esc(x.url)}" target="_blank" rel="noopener">
-        <span class="item-icon ${x.pdf?'pdf':x.isFile?'doc':'play'}">${x.pdf?PDF_SVG:x.isFile?DOC_SVG:PLAY_SVG}</span>
-        <span class="item-info"><span class="item-title">${esc(x.title)}</span><span class="item-sub">${esc(x.where)}</span></span>
+        <span class="item-icon ${x.pdf?'pdf':x.mha?'mha':x.isFile?'doc':'play'}">${x.pdf?PDF_SVG:x.isFile?DOC_SVG:PLAY_SVG}</span>
+        <span class="item-info"><span class="item-title">${esc(x.title)}</span><span class="item-sub">${esc(x.where)}${x.mha?'<span class="mha-tag">New MHA Notes</span>':''}</span></span>
       </a>`).join('')
       +(!found.length?'<p>Nothing found. Try a topic name, such as Depreciation.</p>':'')
       +(found.length>20?'<p>Showing 20 of '+found.length+'. Type more to narrow the list.</p>':'');
